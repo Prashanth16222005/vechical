@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Vehicle Service</title>
+  <style>
+    /* ===== General Page Styling ===== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f5f5f5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    /* ===== Container/Card Style ===== */
+    .container {
+      background: #fff;
+      margin-top: 60px;
+      padding: 30px 40px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+      width: 100%;
+      max-width: 420px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #1565c0;
+      font-size: 1.8rem;
+    }
+
+    /* ===== Form Styling ===== */
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #333;
+    }
+
+    form input, form select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    form input:focus, form select:focus {
+      border-color: #1565c0;
+      box-shadow: 0 0 6px rgba(21,101,192,0.4);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #0d47a1;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    /* ===== Confirmation Message ===== */
+    #confirmation {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2e7d32;
+    }
+
+    /* ===== Animation ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Book Vehicle Service</h2>
+    <form id="serviceForm">
+      <label for="regNo">Vehicle Reg. Number:</label>
+      <input type="text" id="regNo" placeholder="Enter registration number" required>
+
+      <label for="serviceType">Service Type:</label>
+      <select id="serviceType" required>
+        <option value="">-- Select Service --</option>
+        <option>General Service</option>
+        <option>Oil Change</option>
+        <option>Brake Check</option>
+        <option>Engine Repair</option>
+      </select>
+
+      <label for="serviceDate">Preferred Date:</label>
+      <input type="date" id="serviceDate" required>
+
+      <button type="submit">Book Now</button>
+    </form>
+    <p id="confirmation"></p>
+  </div>
+
+  <script>
+    const form = document.getElementById("serviceForm");
+    const confirmation = document.getElementById("confirmation");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+      
+      const regNo = document.getElementById("regNo").value;
+      const serviceType = document.getElementById("serviceType").value;
+      const date = document.getElementById("serviceDate").value;
+
+      if(regNo && serviceType && date){
+        confirmation.textContent = `✅ Service for vehicle [${regNo}] booked successfully on ${date} (${serviceType}).`;
+        confirmation.style.color = "#2e7d32";
+        form.reset();
+      } else {
+        confirmation.textContent = "⚠ Please fill out all fields correctly.";
+        confirmation.style.color = "#c62828";
+      }
+    });
+  </script>
+</body>
+</html>

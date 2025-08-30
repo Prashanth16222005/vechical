@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+  <style>
+    /* ===== Global Styles ===== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      background: #f4f6f9;
+      color: #333;
+    }
+
+    /* ===== Sidebar Navigation ===== */
+    .sidebar {
+      width: 230px;
+      background: #1565c0;
+      color: #fff;
+      min-height: 100vh;
+      padding: 20px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+      position: fixed;
+    }
+
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.5rem;
+    }
+
+    .sidebar a {
+      display: block;
+      padding: 12px 16px;
+      margin: 8px 0;
+      text-decoration: none;
+      color: #fff;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    .sidebar a:hover {
+      background: #0d47a1;
+    }
+
+    /* ===== Main Content ===== */
+    .main {
+      margin-left: 250px;
+      padding: 30px;
+      width: 100%;
+    }
+
+    h3 {
+      color: #1565c0;
+      margin-bottom: 15px;
+    }
+
+    /* ===== Vehicle List ===== */
+    #vehicle-list {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 40px;
+    }
+
+    #vehicle-list li {
+      background: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+
+    #vehicle-list li:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ===== Add Vehicle Form ===== */
+    form {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      max-width: 450px;
+    }
+
+    form input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border 0.3s ease;
+    }
+
+    form input:focus {
+      border-color: #1565c0;
+      outline: none;
+      box-shadow: 0 0 6px rgba(21,101,192,0.4);
+    }
+
+    form button {
+      width: 100%;
+      padding: 12px;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+    }
+
+    form button:hover {
+      background: #0d47a1;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Welcome, User!</h2>
+    <a href="book-service.html">📅 Book Service</a>
+    <a href="dashboard.html">🚗 My Vehicles</a>
+    <a href="index.html">🚪 Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <h3>Your Vehicles</h3>
+    <ul id="vehicle-list">
+      <!-- Vehicle items will be added here -->
+    </ul>
+
+    <h3>Add Vehicle</h3>
+    <form id="vehicleForm">
+      <input type="text" id="regNo" placeholder="Registration Number" required>
+      <input type="text" id="model" placeholder="Model" required>
+      <button type="submit">Add Vehicle</button>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("vehicleForm");
+    const vehicleList = document.getElementById("vehicle-list");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const regNo = document.getElementById("regNo").value;
+      const model = document.getElementById("model").value;
+
+      if(regNo && model){
+        const li = document.createElement("li");
+        li.textContent = `${regNo} - ${model}`;
+        vehicleList.appendChild(li);
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
